@@ -1,0 +1,21 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: user-app-be-deployment
+  namespace: dev-namespace
+spec:
+  selector:
+    matchLabels:
+      app: user-app-be
+  replicas: 2
+  template:
+    metadata:
+      labels:
+        app: user-app-be
+    spec:
+      containers:
+        - name: user-app-be-container
+          image: userapp:1.5
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 8080

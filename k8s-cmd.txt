@@ -1,0 +1,29 @@
+
+kubectl create deployment userapp-deployment --image=userapp:1.5 --replicas=2 --port=8080 --namespace=test-namespace
+
+kubectl delete pod userapp-deployment-676779596d-4v5rr -n test-namespace
+
+kubectl get pods -n test-namespace
+
+kubectl delete deployment userapp-deployment -n test-namespace
+
+kubectl describe svc userapp-service -n test-namespace
+
+kubectl expose deployment userapp-deployment --type=NodePort --port=8080 --name=userapp-service --namespace=test-namespace
+
+kubectl get node -o wide -n test-namespace
+
+kubectl get node -n test-namespace
+
+kubectl run tmp-shell --rm -it --image=busybox -- /bin/sh
+
+--kubectl proxy >> 127.0.0.1:8001
+http://127.0.0.1:8001/api/v1/namespaces/test-namespace/services/userapp-service:8080/proxy/users
+
+--kube dashboard
+http://localhost:8001/api/v1/namespaces/kubernetes-dashboard/services/https:kubernetes-dashboard:/proxy/
+
+
+kubectl -n kubernetes-dashboard create token default
+
+kubectl apply -f k8s-deployment.yaml
