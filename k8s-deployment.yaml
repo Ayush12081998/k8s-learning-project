@@ -15,7 +15,16 @@ spec:
     spec:
       containers:
         - name: user-app-be-container
-          image: userapp:1.5
+          image: userapp:1.7
           imagePullPolicy: IfNotPresent
           ports:
             - containerPort: 8080
+          env:
+            - name: DB_HOST
+              value: mysql-service.dev-namespace.svc.cluster.local
+            - name: DB_USERNAME
+              value: root
+            - name: DB_PASSWORD
+              value: root
+            - name: DB_NAME
+              value: dev-db

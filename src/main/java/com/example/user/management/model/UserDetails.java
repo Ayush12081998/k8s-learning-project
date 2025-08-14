@@ -1,8 +1,15 @@
 package com.example.user.management.model;
 
+import jakarta.persistence.*;
+
+@Entity
+@Table(name = "user_details")
 public class UserDetails {
 
     private String userName;
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long userId;
 
     public UserDetails(String userName, Long userId) {
