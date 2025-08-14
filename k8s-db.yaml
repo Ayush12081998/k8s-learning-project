@@ -43,10 +43,16 @@ spec:
           imagePullPolicy: Always
           env:
             - name: MYSQL_ROOT_PASSWORD
-              value: root
+              valueFrom: # Setting Password from a 'Secret'
+                secretKeyRef:
+                    name: user-app-secret
+                    key: password
 
             - name: MYSQL_DATABASE # Setting Database Name from a 'ConfigMap'
-              value: dev-db
+              valueFrom:
+                configMapKeyRef:
+                    name: user-app-config
+                    key: dbName
           ports:
             - containerPort: 3306
               name: mysql
